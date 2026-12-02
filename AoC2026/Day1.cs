@@ -22,7 +22,6 @@ namespace AoC2026
 
             public int Count => _count;
             public int Number => _number;
-            public double ToDouble() => _number;
 
             public static implicit operator Occurrence(int x) => new(x);
             public static implicit operator int(Occurrence x) => x.Number;
