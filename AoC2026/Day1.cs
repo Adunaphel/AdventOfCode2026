@@ -1,18 +1,8 @@
 namespace AoC2026
 {
-    internal partial class Day1 : Day
+    internal partial class Day1(string[] input) : Day
     {
-        private readonly List<int> _ids = [];
-        private readonly List<(int Key, int Count)> _common;
-
-        public Day1(string[] input)
-        {
-            foreach (var line in input)
-            {
-                _ids.Add(int.Parse(line));
-            }
-            _common = [.. _ids.GroupBy(id => id).Select(x => (x.Key, x.Count())).OrderBy(x => x.Item2)];
-        }
+        private readonly List<(int Key, int Count)> _common = [.. Array.ConvertAll(input, int.Parse).GroupBy(id => id).Select(x => (x.Key, x.Count())).OrderBy(x => x.Item2)];
 
         public override double Challenge1()
         {
