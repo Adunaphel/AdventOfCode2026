@@ -34,7 +34,7 @@ namespace AoC2026
 
         public override double Challenge2()
         {
-            List<char> instructions = [.._instructions];
+            List<char> instructions = [.. _instructions];
             instructions.Sort(new SortColours());
             return CalculateDistance(instructions);
         }
