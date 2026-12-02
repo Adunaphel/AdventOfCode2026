@@ -23,12 +23,12 @@ namespace AoC2026
             public int Count => _count;
             public int Number => _number;
 
-            public static implicit operator Occurrence(int x) => new(x);
+            public static implicit operator Occurrence(int number) => new(number);
             public static implicit operator int(Occurrence x) => x.Number;
             public static implicit operator double(Occurrence x) => x.Number;
         }
 
-        public override double Challenge1() => _common.TakeLast(3).Aggregate((a, b) => a * b);
-        public override double Challenge2() => _common.Take(3).Aggregate((a, b) => a * b);
+        public override double Challenge1() => _common.TakeLast(3).Aggregate((result, item) => result * item);
+        public override double Challenge2() => _common.Take(3).Aggregate((result, item) => result * item);
     }
 }
