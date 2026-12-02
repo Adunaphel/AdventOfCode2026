@@ -3,9 +3,9 @@ namespace AoC2026
     internal partial class Day2(string[] input) : Day
     {
         private readonly string _order = "roygbv";
-        private readonly char[] _instructions = input[0].ToCharArray();
+        private readonly List<char> _instructions = [.. input[0].ToCharArray()];
 
-        private int CalculateDistance(char[] Instructions)
+        private int CalculateDistance(List<char> Instructions)
         {
             int result = 0;
             char location = 'r';
@@ -34,9 +34,9 @@ namespace AoC2026
 
         public override double Challenge2()
         {
-            List<char> instructions = [.. _instructions];
+            List<char> instructions = [.._instructions];
             instructions.Sort(new SortColours());
-            return CalculateDistance([.. instructions]);
+            return CalculateDistance(instructions);
         }
     }
 }
