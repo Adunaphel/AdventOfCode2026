@@ -3,7 +3,7 @@ namespace AoC2026
     internal partial class Day2(string[] input) : Day
     {
         private readonly string _order = "roygbv";
-        private readonly List<char> _instructions = [.. input[0].ToCharArray()];
+        private readonly List<char> _instructions = [.. input[0]];
 
         private int CalculateDistance(List<char> Instructions)
         {
