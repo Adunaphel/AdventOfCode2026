@@ -3,7 +3,7 @@ namespace AoC2026
     internal partial class Day2(string[] input) : Day
     {
         private readonly string _order = "roygbv";
-        private readonly string _instructions = input[0];
+        private readonly char[] _instructions = input[0].ToCharArray();
 
         private int CalculateDistance(char[] Instructions)
         {
@@ -30,11 +30,11 @@ namespace AoC2026
             public override int Compare(char a, char b) => _sortOrder.IndexOf(a) - _sortOrder.IndexOf(b);
         }
 
-        public override double Challenge1() => CalculateDistance(_instructions.ToCharArray());
+        public override double Challenge1() => CalculateDistance(_instructions);
 
         public override double Challenge2()
         {
-            var instructions = _instructions.ToCharArray().ToList();
+            List<char> instructions = [.. _instructions];
             instructions.Sort(new SortColours());
             return CalculateDistance([.. instructions]);
         }
