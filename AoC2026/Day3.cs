@@ -6,54 +6,6 @@ namespace AoC2026
     {
         private readonly List<List<int>> _trees = [];
 
-        private class Square
-        {
-            private readonly (int, int) _topLeft;
-            private readonly int _side;
-
-            public Square((int, int) pos1, (int, int) pos2, (int, int) pos3, (int, int) pos4)
-            {
-                int xTopLeft;
-                int yTopLeft;
-                if (pos1.Item1 == pos2.Item1)
-                {
-                    xTopLeft = Math.Min(pos1.Item1, pos3.Item1);
-                    _side = Math.Abs(pos1.Item1 - pos3.Item1);
-                }
-                else
-                {
-                    xTopLeft = Math.Min(pos1.Item1, pos2.Item1);
-                }
-                if (pos1.Item2 == pos2.Item2)
-                {
-                    yTopLeft = Math.Min(pos1.Item2, pos3.Item2);
-                }
-                else
-                {
-                    yTopLeft = Math.Min(pos1.Item2, pos2.Item2);
-                }
-                _topLeft = (xTopLeft, yTopLeft);
-            }
-
-            public (int, int) TopLeftCorner
-            {
-                get => _topLeft;
-            }
-
-            public int Side
-            {
-                get => _side;
-            }
-
-            public bool Equals(Square? other)
-            {
-                ArgumentNullException.ThrowIfNull(other);
-                return _topLeft == other.TopLeftCorner && _side == other.Side;
-            }
-
-            public override bool Equals(object? obj) => Equals(obj as Square);
-        }
-
         public Day3(string[] input)
         {
             foreach (var line in input)
