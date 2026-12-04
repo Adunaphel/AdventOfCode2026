@@ -1,5 +1,3 @@
-using System.IO.Pipelines;
-
 namespace AoC2026
 {
     internal partial class Day3 : Day
