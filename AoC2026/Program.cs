@@ -70,7 +70,7 @@ namespace AoC2026
                 Console.WriteLine(Messages.Timer, challenge.GetType(), clock.ElapsedTicks);
                 clock.Reset();
             }
-/*
+
             if (inputDay.Contains("3"))
             {
                 var input = File.ReadAllLines(Path.Combine(inputDir, string.Format("3.{0}.txt", fileNameSuffix)));
@@ -81,7 +81,7 @@ namespace AoC2026
                 Console.WriteLine(Messages.Timer, challenge.GetType(), clock.ElapsedTicks);
                 clock.Reset();
             }
-
+/*
             if (inputDay.Contains("4"))
             {
                 var input = File.ReadAllLines(Path.Combine(inputDir, string.Format("4.{0}.txt", fileNameSuffix)));
